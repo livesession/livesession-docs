@@ -110,6 +110,29 @@ __ls("identify", {
 ```
 :::
 
+with companies:
+:::code-group{title=""}
+```js sdk
+import ls from "@livesession/browser";
+
+ls.identify({ 
+  company: "user-company-id",
+  company_name: "company-name",
+  company_url: "company-url", 
+  company_logo_url: "company-logo-url"
+});
+```
+
+```js window
+__ls("identify", {
+  company: "user-company-id",
+  company_name: "company-name",
+  company_url: "company-url", 
+  company_logo_url: "company-logo-url"
+};
+```
+:::
+
 #### data signature:
 ```ts
 interface IdentifyData {
@@ -120,6 +143,22 @@ interface IdentifyData {
     // Displays user email
     // Maximum length: 128 characters
     email?: string
+
+    // Displays company unique name (id)
+    // Maximum length: 128 characters
+    company?: string
+
+    // Displays company name
+    // Maximum length: 128 characters
+    company_name?: string
+
+    // Displays company url
+    // Maximum length: 128 characters
+    company_url?: string
+
+    // Displays company logo url
+    // Maximum length: 128 characters
+    company_logo_url?: string
 
     // Displays user context data
     // Maximum length: 50 items
